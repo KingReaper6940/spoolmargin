@@ -1,0 +1,11 @@
+export function grams(s,label='Weight'){if(typeof s!=='string'||!/^(0|[1-9]\d{0,5})(\.\d{1,2})?$/.test(s))throw Error(label+' needs grams with up to two decimal places, no spaces.');const [a,b='']=s.split('.'),n=BigInt(a)*100n+BigInt(b.padEnd(2,'0'));if(n>10000000n)throw Error(label+' cannot exceed 100,000 g.');return n;}
+export function format(n){const sign=n<0n?'-':'',v=n<0n?-n:n,part=(v%100n).toString().padStart(2,'0').replace(/0+$/,'');return sign+(v/100n)+(part?'.'+part:'');}
+export function label(s){if(typeof s!=='string'||s.length<1||s.length>60||!s.isWellFormed()||/[\x00-\x1f\x7f|]/.test(s))throw Error('Names need 1–60 text characters, without controls or |.');return s;}
+function keys(o,a){return o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).sort().join('|')===a.slice().sort().join('|');}
+export function validate(p){
+ if(!keys(p,['schema','name','gross','grossError','tare','tareError','reserve','jobs'])||p.schema!=='spoolmargin/1')throw Error('Unsupported project schema.');label(p.name);for(const k of ['gross','grossError','tare','tareError','reserve'])grams(p[k],k);
+ if(!Array.isArray(p.jobs)||!p.jobs.length||p.jobs.length>30)throw Error('Queue needs 1–30 jobs.');
+ const jobs=p.jobs.map(j=>{if(!keys(j,['name','estimate','additional','overrun']))throw Error('Unsupported job fields.');label(j.name);if(!grams(j.estimate,'Estimate'))throw Error('Job estimates must be positive.');grams(j.additional,'Additional use');if(typeof j.overrun!=='number'||!Number.isInteger(j.overrun)||j.overrun<0||j.overrun>100)throw Error('Overrun must be a whole percentage from 0 to 100.');return {...j};});return {...p,jobs};
+}
+export function jobsFromText(s){if(typeof s!=='string'||s.length>10000)throw Error('Queue text is too long.');return s.split(/\r?\n/).filter(l=>l.trim()).map((l,i)=>{const v=l.split('|').map(x=>x.trim());if(v.length!==4||! /^(0|[1-9]\d*)$/.test(v[3]))throw Error('Job line '+(i+1)+' needs name | estimate g | additional g | overrun %.');return {name:v[0],estimate:v[1],additional:v[2],overrun:Number(v[3])};});}
+export function projectFromText(s){if(typeof s!=='string'||new TextEncoder().encode(s).length>50000)throw Error('Project exceeds 50,000 UTF-8 bytes.');return validate(JSON.parse(s));}

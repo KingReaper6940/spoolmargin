@@ -1,0 +1,1 @@
+export const example={schema:'spoolmargin/1',name:'Practice black spool',gross:'380',grossError:'2',tare:'180',tareError:'5',reserve:'10',jobs:[{name:'Bracket set',estimate:'80',additional:'3',overrun:10},{name:'Cable tray',estimate:'85',additional:'2',overrun:10},{name:'Small spacer',estimate:'25',additional:'1',overrun:0}]};
