@@ -1,0 +1,96 @@
+{
+  "schema": "spoolmargin-receipt/1",
+  "units": "integer centigrams as decimal strings",
+  "scope": "Entered interval assumptions only, not probability or print success.",
+  "project": {
+    "schema": "spoolmargin/1",
+    "name": "Practice black spool",
+    "gross": "380",
+    "grossError": "2",
+    "tare": "180",
+    "tareError": "5",
+    "reserve": "10",
+    "jobs": [
+      {
+        "name": "Bracket set",
+        "estimate": "80",
+        "additional": "3",
+        "overrun": 10
+      },
+      {
+        "name": "Cable tray",
+        "estimate": "85",
+        "additional": "2",
+        "overrun": 10
+      },
+      {
+        "name": "Small spacer",
+        "estimate": "35",
+        "additional": "1",
+        "overrun": 0
+      }
+    ]
+  },
+  "measure": {
+    "grossLow": "37800",
+    "grossHigh": "38200",
+    "tareLow": "17500",
+    "tareHigh": "18500",
+    "netLow": "19300",
+    "netHigh": "20700",
+    "reserve": "1000",
+    "budgetLow": "18300",
+    "budgetHigh": "19700",
+    "reserveShortfallLow": "0",
+    "reserveShortfallHigh": "0"
+  },
+  "rows": [
+    {
+      "number": 1,
+      "name": "Bracket set",
+      "estimate": "8000",
+      "additional": "300",
+      "overrun": 10,
+      "allowance": "800",
+      "low": "8300",
+      "high": "9100",
+      "needLow": "8300",
+      "needHigh": "9100",
+      "balanceLow": "9200",
+      "balanceHigh": "11400",
+      "status": "within"
+    },
+    {
+      "number": 2,
+      "name": "Cable tray",
+      "estimate": "8500",
+      "additional": "200",
+      "overrun": 10,
+      "allowance": "850",
+      "low": "8700",
+      "high": "9550",
+      "needLow": "17000",
+      "needHigh": "18650",
+      "balanceLow": "-350",
+      "balanceHigh": "2700",
+      "status": "uncertain"
+    },
+    {
+      "number": 3,
+      "name": "Small spacer",
+      "estimate": "3500",
+      "additional": "100",
+      "overrun": 0,
+      "allowance": "0",
+      "low": "3600",
+      "high": "3600",
+      "needLow": "20600",
+      "needHigh": "22250",
+      "balanceLow": "-3950",
+      "balanceHigh": "-900",
+      "status": "exceeds"
+    }
+  ],
+  "status": "exceeds",
+  "withinPrefix": 1
+}

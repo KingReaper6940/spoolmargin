@@ -1,0 +1,4 @@
+"job","name","need_low_g","need_high_g","cumulative_low_g","cumulative_high_g","balance_low_g","balance_high_g","assessment"
+"1","Bracket set","83","91","83","91","92","114","Within entered bounds"
+"2","Cable tray","87","95.5","170","186.5","'-3.5","27","Uncertain under entered bounds"
+"3","Small spacer","36","36","206","222.5","'-39.5","'-9","Exceeds entered range"
