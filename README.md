@@ -2,6 +2,8 @@
 
 **Leave room for what you don't know.**
 
+[Open Spoolmargin](https://spoolmargin.vercel.app)
+
 Spoolmargin assesses one manually weighed filament spool against an ordered print queue. It carries gross/tare uncertainty, one reserve and per-job extra usage through every cumulative balance.
 
 - Enter your own gross weight, tare and absolute ± bounds.
